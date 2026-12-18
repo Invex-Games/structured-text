@@ -19,6 +19,7 @@ updates:
     ignore:
       - dependency-name: "Verify.NUnit"
         update-types: [ version-update:semver-major ]
+      - dependency-name: "Microsoft.CodeAnalysis.CSharp"
     open-pull-requests-limit: 10
     registries: [ nuget ]
     target-branch: main
