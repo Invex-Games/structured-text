@@ -435,6 +435,14 @@ internal interface IBuild : IWorkflowBuildDefinition,
                             UpdateTypes = [SemverUpdateType.VersionUpdateSemverMajor],
                             Versions = null,
                         },
+                        // The source generator ships as an analyzer, so its Roslyn reference must not be newer
+                        // than the compiler in the SDK that consumers build with (CS9057). Bump it by hand.
+                        new()
+                        {
+                            DependencyName = "Microsoft.CodeAnalysis.CSharp",
+                            UpdateTypes = null,
+                            Versions = null,
+                        },
                     ],
                 },
             ],
